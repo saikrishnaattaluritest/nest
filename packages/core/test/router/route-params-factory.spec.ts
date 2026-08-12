@@ -23,6 +23,7 @@ describe('RouteParamsFactory', () => {
       },
       headers: {
         foo: 'bar',
+        'user-agent': 'user-agent',
       },
       params: {
         foo: 'bar',
@@ -97,6 +98,71 @@ describe('RouteParamsFactory', () => {
           expect(
             untypedFactory.exchangeKeyForValue(RouteParamtypes.IP, ...args),
           ).to.be.equal(req.ip);
+        });
+      });
+      describe(`RouteParamtypes.USER_AGENT`, () => {
+        it('should return user-agent header', () => {
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              ...args,
+            ),
+          ).to.be.equal(req.headers['user-agent']);
+        });
+        it('should return undefined when headers object is missing', () => {
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              null,
+              {
+                res,
+                req: { ...req, headers: undefined },
+                next,
+              },
+            ),
+          ).to.be.equal(undefined);
+        });
+        it('should return undefined when user-agent header is not present', () => {
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              null,
+              {
+                res,
+                req: { ...req, headers: { foo: 'bar' } },
+                next,
+              },
+            ),
+          ).to.be.equal(undefined);
+        });
+        it('should return empty string when user-agent header is empty', () => {
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              null,
+              {
+                res,
+                req: { ...req, headers: { 'user-agent': '' } },
+                next,
+              },
+            ),
+          ).to.be.equal('');
+        });
+        it('should return the first value when user-agent header is malformed (array)', () => {
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              null,
+              {
+                res,
+                req: {
+                  ...req,
+                  headers: { 'user-agent': ['first-agent', 'second-agent'] },
+                },
+                next,
+              },
+            ),
+          ).to.be.equal('first-agent');
         });
       });
       describe(`RouteParamtypes.SESSION`, () => {

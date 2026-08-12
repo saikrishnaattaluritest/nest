@@ -1,4 +1,5 @@
 import { RouteParamtypes } from '@nestjs/common/enums/route-paramtypes.enum';
+import { isNil } from '@nestjs/common/utils/shared.utils';
 import { IRouteParamsFactory } from './interfaces/route-params-factory.interface';
 
 export class RouteParamsFactory implements IRouteParamsFactory {
@@ -40,6 +41,12 @@ export class RouteParamsFactory implements IRouteParamsFactory {
         return req.files;
       case RouteParamtypes.IP:
         return req.ip;
+      case RouteParamtypes.USER_AGENT:
+        /* eslint-disable-next-line no-case-declarations */
+        const userAgent = isNil(req.headers)
+          ? undefined
+          : req.headers['user-agent'];
+        return Array.isArray(userAgent) ? userAgent[0] : userAgent;
       default:
         return null;
     }
