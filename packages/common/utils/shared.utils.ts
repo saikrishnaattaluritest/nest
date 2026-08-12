@@ -37,8 +37,8 @@ export const normalizePath = (path?: string): string =>
       : '/' + path.replace(/\/+$/, '')
     : '/';
 
-export const stripEndSlash = (path: string) =>
-  path[path.length - 1] === '/' ? path.slice(0, path.length - 1) : path;
+export const stripEndSlash = (path: string): string =>
+  path && path[path.length - 1] === '/' ? path.slice(0, -1) : path;
 
 export const isFunction = (val: any): val is Function =>
   typeof val === 'function';

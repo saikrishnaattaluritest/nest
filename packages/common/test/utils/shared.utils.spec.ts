@@ -170,5 +170,8 @@ describe('Shared utils', () => {
       expect(stripEndSlash('/cats/')).to.equal('/cats');
       expect(stripEndSlash('/cats')).to.equal('/cats');
     });
+    it('should return an empty string as-is', () => {
+      expect(stripEndSlash('')).to.equal('');
+    });
   });
 });
