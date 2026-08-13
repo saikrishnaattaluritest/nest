@@ -40,6 +40,8 @@ export class RouteParamsFactory implements IRouteParamsFactory {
         return req.files;
       case RouteParamtypes.IP:
         return req.ip;
+      case RouteParamtypes.USER_AGENT:
+        return req?.headers?.['user-agent'];
       default:
         return null;
     }
