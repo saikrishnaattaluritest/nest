@@ -13,4 +13,5 @@ export enum RouteParamtypes {
   IP = 11,
   RAW_BODY = 12,
   ACK = 13,
+  USER_AGENT = 14,
 }
