@@ -23,6 +23,7 @@ describe('RouteParamsFactory', () => {
       },
       headers: {
         foo: 'bar',
+        'user-agent': 'user-agent',
       },
       params: {
         foo: 'bar',
@@ -97,6 +98,74 @@ describe('RouteParamsFactory', () => {
           expect(
             untypedFactory.exchangeKeyForValue(RouteParamtypes.IP, ...args),
           ).to.be.equal(req.ip);
+        });
+      });
+      describe(`RouteParamtypes.USER_AGENT`, () => {
+        it('should return user-agent header', () => {
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              ...args,
+            ),
+          ).to.be.equal(req.headers['user-agent']);
+        });
+        it('should return undefined when the user-agent header is missing', () => {
+          const reqWithoutUserAgent = {
+            headers: { foo: 'bar' },
+          };
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              null,
+              {
+                req: reqWithoutUserAgent,
+                res,
+                next,
+              },
+            ),
+          ).to.be.equal(undefined);
+        });
+        it('should return undefined when headers object is empty', () => {
+          const reqWithEmptyHeaders = { headers: {} };
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              null,
+              {
+                req: reqWithEmptyHeaders,
+                res,
+                next,
+              },
+            ),
+          ).to.be.equal(undefined);
+        });
+        it('should return undefined when headers object is missing', () => {
+          const reqWithoutHeaders = {};
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              null,
+              {
+                req: reqWithoutHeaders,
+                res,
+                next,
+              },
+            ),
+          ).to.be.equal(undefined);
+        });
+        it('should return undefined when headers is null', () => {
+          const reqWithNullHeaders = { headers: null };
+          expect(
+            untypedFactory.exchangeKeyForValue(
+              RouteParamtypes.USER_AGENT,
+              null,
+              {
+                req: reqWithNullHeaders,
+                res,
+                next,
+              },
+            ),
+          ).to.be.equal(undefined);
         });
       });
       describe(`RouteParamtypes.SESSION`, () => {
