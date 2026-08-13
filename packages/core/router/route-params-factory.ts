@@ -40,6 +40,10 @@ export class RouteParamsFactory implements IRouteParamsFactory {
         return req.files;
       case RouteParamtypes.IP:
         return req.ip;
+      case RouteParamtypes.USER_AGENT:
+        /* eslint-disable-next-line no-case-declarations */
+        const userAgent = (req.headers || {})['user-agent'];
+        return Array.isArray(userAgent) ? userAgent[0] : userAgent;
       default:
         return null;
     }
